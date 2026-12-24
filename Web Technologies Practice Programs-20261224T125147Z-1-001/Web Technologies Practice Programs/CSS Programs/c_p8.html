@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Attribute Selectors</title>
+<style>
+a[href="https://www.kletech.ac.in/"] {
+    color: blue;
+    text-decoration: underline;
+}
+
+a[href="https://www.google.com"] {
+    color: red;
+    text-decoration: underline;
+}
+
+button[disabled] {
+    background-color: gray;
+    color: white;
+    cursor: not-allowed;
+}
+
+input[type="text"] {
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
+input[type="email"] {
+    border: 2px solid blue;
+    padding: 5px;
+}
+</style>
+</head>
+<body>
+<h2>Useful Links</h2>
+<a href="https://www.kletech.ac.in/">KLE Technological University</a><br><br>
+<a href="https://www.google.com">Google</a>
+
+<h2>Student Details</h2>
+<input type="text" placeholder="Enter your name"><br><br>
+<input type="email" placeholder="Enter your email"><br><br>
+<button disabled>Registration Closed</button>
+</body>
+</html>

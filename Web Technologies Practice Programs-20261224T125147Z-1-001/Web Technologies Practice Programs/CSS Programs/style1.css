@@ -1,0 +1,136 @@
+/* Universal Selector */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Element Selector */
+body {
+    margin: 0;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+/* ID Selector */
+#main-header {
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Grouping Selector */
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+/* Navigation */
+nav {
+    background-color: #eeeeee;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    margin: 15px;
+    color: navy;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+/* Main Content */
+main {
+    width: 90%;
+    margin: auto;
+}
+
+/* Class Selector */
+.card {
+    background-color: white;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+/* Technology Boxes */
+.technology {
+    display: inline-block;
+    width: 30%;
+    padding: 20px;
+    margin: 1%;
+    background-color: white;
+    border: 1px solid #cccccc;
+    text-align: center;
+}
+
+/* Exact Attribute Selectors */
+a[href="https://www.kletech.ac.in/"] {
+    color: blue;
+    text-decoration: underline;
+}
+
+a[href="https://www.google.com"] {
+    color: red;
+    text-decoration: underline;
+}
+
+/* Input Attribute Selectors */
+input[type="text"],
+input[type="email"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+}
+
+/* Focus State */
+input:focus {
+    border: 2px solid navy;
+    outline: none;
+}
+
+/* Form Labels */
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Button */
+button {
+    padding: 10px 20px;
+    background-color: navy;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hover State */
+button:hover {
+    background-color: blue;
+}
+
+/* Disabled Attribute Selector */
+button[disabled] {
+    background-color: gray;
+    color: white;
+    cursor: not-allowed;
+}
+
+/* Footer */
+footer {
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}

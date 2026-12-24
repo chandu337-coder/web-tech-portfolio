@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Technologies Student Portal</title>
+    <style>
+    body { font-family: Arial; margin: 30px; background-color: #f4f6f8; }
+    header { background-color: navy; color: white; padding: 20px; text-align: center; }
+    section { background-color: white; padding: 20px; margin-top: 20px; border-radius: 8px; }
+    input, select { padding: 8px; margin: 5px; width: 250px; }
+    input[type="radio"] { width: auto; }
+    button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+    .course { padding: 10px; margin: 5px; border: 1px solid #cccccc; }
+    .highlight { background-color: lightyellow; font-weight: bold; }
+    .success { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header id="mainHeader">
+        <h1>Web Technologies Laboratory</h1>
+        <p>Semester III Engineering</p>
+    </header>
+
+    <section>
+        <h2>Welcome</h2>
+        <label for="studentName">Enter Student Name:</label>
+        <input type="text" id="studentName">
+        <button id="welcomeButton">Display Welcome Message</button>
+        <p id="welcomeMessage"></p>
+    </section>
+
+    <section>
+        <h2>Technologies</h2>
+        <div id="courseList">
+            <p class="course">HTML</p>
+            <p class="course">CSS</p>
+            <p class="course">Bootstrap</p>
+            <p class="course">JavaScript</p>
+        </div>
+        <button id="highlightButton">Highlight Technologies</button>
+        <button id="addCourseButton">Add Node.js</button>
+    </section>
+
+    <section>
+        <h2>Marks</h2>
+        <input type="number" id="htmlMarks" placeholder="HTML Marks">
+        <input type="number" id="cssMarks" placeholder="CSS Marks">
+        <input type="number" id="jsMarks" placeholder="JavaScript Marks">
+        <button id="calculateButton">Calculate Result</button>
+        <p id="marksResult"></p>
+    </section>
+
+    <section>
+        <h2>Student Registration</h2>
+        <form id="registrationForm">
+            <input type="text" id="email" placeholder="Email"><br>
+            <input type="text" id="username" placeholder="Username"><br>
+            <input type="password" id="password" placeholder="Password"><br>
+            <label>Semester:</label>
+            <input type="radio" name="semester" value="III"> III
+            <input type="radio" name="semester" value="IV"> IV<br><br>
+            <button type="submit">Register</button>
+        </form>
+        <p id="registrationMessage"></p>
+    </section>
+<script src="script.js"></script>
+</body>
+</html>

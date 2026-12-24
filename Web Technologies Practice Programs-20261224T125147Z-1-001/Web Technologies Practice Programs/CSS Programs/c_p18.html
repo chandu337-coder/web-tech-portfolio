@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Technologies Lab Portal</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<header id="main-header">
+    <h1>Web Technologies Laboratory</h1>
+    <p>Semester III Engineering</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#technologies">Technologies</a>
+    <a href="#registration">Registration</a>
+</nav>
+
+<main>
+
+<section id="about" class="card">
+    <h2>About the Laboratory</h2>
+    <p>
+        Web Technologies Laboratory introduces students to
+        <strong>frontend and backend development.</strong>
+    </p>
+</section>
+
+<section id="technologies">
+    <h2>Technologies Covered</h2>
+
+    <div class="technology">
+        <h3>HTML</h3>
+        <p>Page Structure</p>
+    </div>
+
+    <div class="technology">
+        <h3>CSS</h3>
+        <p>Presentation</p>
+    </div>
+
+    <div class="technology">
+        <h3>JavaScript</h3>
+        <p>Interactivity</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Useful Resources</h2>
+    <a href="https://www.kletech.ac.in/">KLE Technological University</a><br><br>
+    <a href="https://www.google.com">Google</a>
+</section>
+
+<section id="registration" class="card">
+    <h2>Student Registration</h2>
+
+    <form>
+        <label for="name">Student Name</label>
+        <input type="text" id="name" name="studentName" placeholder="Enter your name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email">
+
+        <label>Semester</label>
+        <input type="radio" name="semester" value="3"> Semester III
+        <input type="radio" name="semester" value="4"> Semester IV
+
+        <label>Technologies Known</label>
+        <input type="checkbox" name="technology" value="HTML"> HTML
+        <input type="checkbox" name="technology" value="CSS"> CSS
+
+        <br><br>
+        <button type="submit">Register</button>
+        <button disabled>Registration Closed</button>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p>Web Technologies Laboratory</p>
+</footer>
+
+</body>
+</html>

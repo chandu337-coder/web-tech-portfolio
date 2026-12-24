@@ -1,0 +1,19 @@
+{
+  "name": "pillpoint-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PILLPOINT - Full-Stack Online Medical Store & Healthcare E-Commerce Platform",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "seed": "node server/database/seed.js"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

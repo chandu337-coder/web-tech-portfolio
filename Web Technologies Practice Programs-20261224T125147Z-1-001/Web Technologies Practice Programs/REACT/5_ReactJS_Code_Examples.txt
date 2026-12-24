@@ -1,0 +1,268 @@
+REACTJS BEGINNER / UG – CORRESPONDING CODE LIST
+=================================================
+
+1. CREATE A VITE PROJECT
+------------------------
+npm create vite@latest react-ug-demo 
+cd react-ug-demo
+npm install
+npm run dev
+
+2. BASIC JSX
+------------
+const name = 'Anita';
+
+function App() {
+  return (
+    <div>
+      <h1>Hello, {name}!</h1>
+      <p>Welcome to React.</p>
+    </div>
+  );
+}
+
+3. COMPONENT + PROPS
+--------------------
+function StudentCard({ name, course }) {
+  return <h2>{name} – {course}</h2>;
+}
+
+function App() {
+  return <StudentCard name="Ravi" course="BCA" />;
+}
+
+4. useState – COUNTER
+---------------------
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>+</button>
+      <button onClick={() => setCount(count - 1)}>-</button>
+      <button onClick={() => setCount(0)}>Reset</button>
+    </div>
+  );
+}
+
+5. useEffect – CLOCK
+--------------------
+import { useEffect, useState } from 'react';
+
+function Clock() {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return <p>{time.toLocaleTimeString()}</p>;
+}
+
+6. EVENT HANDLING
+-----------------
+function App() {
+  const handleClick = () => alert('Button clicked');
+
+  return <button onClick={handleClick}>Click Me</button>;
+}
+
+function Input() {
+  return (
+    <input onChange={(e) => console.log(e.target.value)} />
+  );
+}
+
+7. CONDITIONAL RENDERING
+------------------------
+function Status({ loggedIn }) {
+  return (
+    <div>
+      {loggedIn ? <p>Welcome!</p> : <p>Please log in.</p>}
+    </div>
+  );
+}
+
+8. LIST RENDERING
+-----------------
+const students = [
+  { id: 1, name: 'Asha' },
+  { id: 2, name: 'Kiran' }
+];
+
+function App() {
+  return (
+    <ul>
+      {students.map(s => <li key={s.id}>{s.name}</li>)}
+    </ul>
+  );
+}
+
+9. CONTEXT API
+--------------
+import { createContext, useContext } from 'react';
+
+const ThemeContext = createContext('light');
+
+function App() {
+  return (
+    <ThemeContext.Provider value="dark">
+      <Page />
+    </ThemeContext.Provider>
+  );
+}
+
+function Page() {
+  const theme = useContext(ThemeContext);
+  return <p>Theme: {theme}</p>;
+}
+
+10. REACT ROUTER
+----------------
+Install:
+npm install react-router-dom
+
+Code:
+import {
+  BrowserRouter, Routes, Route, Link
+} from 'react-router-dom';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link> |{" "}
+        <Link to="/about">About</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<h1>Home</h1>} />
+        <Route path="/about" element={<h1>About</h1>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+11. ERROR BOUNDARY
+------------------
+class ErrorBoundary extends React.Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <h2>Something went wrong.</h2>;
+    }
+
+    return this.props.children;
+  }
+}
+
+12. CONTROLLED FORM
+-------------------
+import { useState } from 'react';
+
+function LoginForm() {
+  const [email, setEmail] = useState('');
+
+  const submit = (e) => {
+    e.preventDefault();
+    console.log({ email });
+  };
+
+  return (
+    <form onSubmit={submit}>
+      <input
+        value={email}
+        onChange={e => setEmail(e.target.value)}
+        placeholder="Email"
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+13. REDUX TOOLKIT – BASIC SLICE
+-------------------------------
+Install:
+npm install @reduxjs/toolkit react-redux
+
+Example:
+import { createSlice } from '@reduxjs/toolkit';
+
+const counterSlice = createSlice({
+  name: 'counter',
+  initialState: { value: 0 },
+  reducers: {
+    increment: state => {
+      state.value += 1;
+    }
+  }
+});
+
+export const { increment } = counterSlice.actions;
+export default counterSlice.reducer;
+
+14. FETCH DATA FROM API
+-----------------------
+import { useEffect, useState } from 'react';
+
+function Users() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then(response => {
+        if (!response.ok) throw new Error('Request failed');
+        return response.json();
+      })
+      .then(setUsers)
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
+  return (
+    <ul>
+      {users.map(user => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  );
+}
+
+15. BEGINNER MINI PROJECT
+-------------------------
+Student Dashboard requirements:
+- Home page
+- Student list
+- StudentCard component
+- Search box
+- React Router
+- Context API theme
+- API fetch
+- Loading/error states
+- Optional Redux Toolkit integration
+
+Suggested lab sequence:
+Lab 1: JSX + Components
+Lab 2: Props + State
+Lab 3: Events + Conditional Rendering
+Lab 4: Lists + Forms
+Lab 5: Hooks
+Lab 6: Context API
+Lab 7: React Router
+Lab 8: API Fetching
+Lab 9: Redux Toolkit
+Lab 10: Student Dashboard mini project
